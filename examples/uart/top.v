@@ -115,7 +115,7 @@ wire [5:0]  rx_fifo_counter;
 wire [15:0] rx_fifo_data_out;
 
 assign tx_transfer_en = (mem[0][1] && !tx_busy && !tx_fifo_empty) ? 1'b1 : 1'b0;
-assign rx_transfer_en = (mem[4][1] && rx_new_data && !rx_fifo_full) ? 1'b1 : 0'b0;
+assign rx_transfer_en = (mem[4][1] && rx_new_data && !rx_fifo_full) ? 1'b1 : 1'b0;
 
 assign pmod1[2] = rx_new_data;
 assign pmod1[3] = rx_busy;
