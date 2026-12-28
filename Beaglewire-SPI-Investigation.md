@@ -1,5 +1,21 @@
 # BeagleWire SPI Investigation Checkpoint
 
+> **Superseded on 2026-12-28: the conclusion below is wrong for current kernels.**
+> SPI1 and the `omap2_mcspi` driver work on 6.18.70 (loopback passes from 100 kHz
+> to 10 MHz), and the cape works with the mainline `ice40-spi` driver.
+>
+> - The register dump appears to be shifted by one: the value labelled `CH0CTRL`
+>   (`0x6`) reads as `CH0STAT`, meaning "transfer finished". The driver also
+>   clears the EN bit after every transfer, so EN = 0 at idle is normal.
+> - The flash takes its data in on P9_29 (D0) and sends it out on P9_30 (D1). The
+>   stock `BB-SPIDEV1` overlay drives D1, so it cannot talk to the flash. Flash
+>   access should need `ti,pindir-d0-out-d1-in` (from the schematic, not yet
+>   tested). The FPGA's own input is on D1, so the stock direction suits it.
+> - Not explained: why no clock was seen on P9_31 on 6.18.6-bone16. That kernel
+>   has not been retested.
+>
+> The notes are kept as a record of the investigation.
+
 ## Date: January 30, 2026
 
 ## Summary
